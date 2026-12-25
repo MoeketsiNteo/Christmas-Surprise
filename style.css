@@ -1,0 +1,829 @@
+
+/* ==================================
+   1. GENERAL SETTINGS
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --burgundy: #380e20;
+    --deep-burgundy: #230815;
+    --gold: #d8b574;
+    --light-gold: #f3dfb0;
+    --cream: #fff6e8;
+    --paper: #fffaf1;
+    --ink: #512537;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #68263d 0%, #380e20 45%, #1c0711 100%);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+
+/* ==================================
+   2. BACKGROUND DECORATIONS
+================================== */
+
+.main-container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 90px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(216, 181, 116, 0.12);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.glow-one {
+    top: 10%;
+    left: -100px;
+}
+
+.glow-two {
+    bottom: 5%;
+    right: -100px;
+}
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+
+/* ==================================
+   3. MUSIC BUTTON
+================================== */
+
+.music-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    padding: 11px 18px;
+    border: 1px solid rgba(216, 181, 116, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--light-gold);
+    border-radius: 30px;
+    font-size: 12px;
+    transition: 0.3s;
+    z-index: 5;
+}
+
+.music-btn:hover {
+    background: var(--gold);
+    color: var(--deep-burgundy);
+}
+
+
+/* ==================================
+   4. SCREEN NAVIGATION
+================================== */
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================
+   5. TYPOGRAPHY
+================================== */
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1,
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+}
+
+h1 span,
+h2 span {
+    display: block;
+    color: var(--light-gold);
+    font-style: italic;
+}
+
+h2 {
+    font-size: clamp(36px, 6vw, 55px);
+    margin-bottom: 15px;
+}
+
+.gold-line {
+    height: 1px;
+    width: 90px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.intro-text {
+    max-width: 470px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #ead8d0;
+}
+
+.recipient-greeting {
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--light-gold);
+}
+
+.instruction {
+    margin: 30px 0 20px;
+    font-size: 13px;
+    color: #e4cfc8;
+}
+
+
+/* ==================================
+   6. PERSONAL SENDER DETAILS
+================================== */
+
+.from-message {
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #ead8d0;
+    line-height: 1.7;
+}
+
+.from-message span {
+    display: block;
+    color: var(--light-gold);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.gift-sender {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--light-gold);
+    font-size: 19px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+
+/* ==================================
+   7. GOLD BUTTONS
+================================== */
+
+.gold-btn {
+    background: linear-gradient(135deg, #f3dfb0, #c99c53);
+    color: #35101e;
+    padding: 15px 32px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+.gold-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(216, 181, 116, 0.25);
+}
+
+.gold-btn span {
+    margin-left: 8px;
+}
+
+
+/* ==================================
+   8. GIFT BOX
+================================== */
+
+.gift-instruction {
+    font-size: 13px;
+    color: #e4cfc8;
+    margin-bottom: 30px;
+}
+
+.gift-wrapper {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    margin: 20px auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.gift-box {
+    width: 190px;
+    height: 175px;
+    position: relative;
+    margin-top: 30px;
+    transform-style: preserve-3d;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 135px;
+    background: linear-gradient(135deg, #9c2946, #5c112c);
+    border: 1px solid #c78b60;
+    border-radius: 4px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.gift-lid {
+    position: absolute;
+    width: 112%;
+    height: 43px;
+    top: 0;
+    left: -6%;
+    background: linear-gradient(135deg, #b8425e, #751832);
+    border: 1px solid #d8b574;
+    border-radius: 5px;
+    z-index: 3;
+    transition: transform 1.2s cubic-bezier(.2, .8, .3, 1);
+    transform-origin: left bottom;
+    transform-style: preserve-3d;
+}
+
+.ribbon-body {
+    position: absolute;
+    left: 42%;
+    width: 16%;
+    height: 100%;
+    background: linear-gradient(90deg, #b88a43, #f5d99a, #b88a43);
+}
+
+.ribbon-top {
+    position: absolute;
+    left: 42%;
+    width: 16%;
+    height: 100%;
+    background: linear-gradient(90deg, #b88a43, #f5d99a, #b88a43);
+}
+
+.bow {
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 42px;
+}
+
+.gift-shadow {
+    position: absolute;
+    bottom: 10px;
+    width: 180px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* Gift opening */
+
+.gift-wrapper.opened .gift-lid {
+    transform: translate(-35px, -105px) rotate(-38deg);
+}
+
+.gift-wrapper.opened .gift-body {
+    animation: giftGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes giftGlow {
+    from {
+        box-shadow: 0 0 15px rgba(243, 223, 176, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 65px rgba(243, 223, 176, 0.9);
+    }
+}
+
+
+/* ==================================
+   9. MAGICAL SPARKLES
+================================== */
+
+.magic-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    color: var(--light-gold);
+    animation: sparkleFloat 1.8s ease-out forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1.3) translateY(-15px) rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.2) translateY(-100px) rotate(180deg);
+    }
+}
+
+
+/* ==================================
+   10. CHRISTMAS LETTER
+================================== */
+
+.letter-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 10px auto 30px;
+    perspective: 1200px;
+}
+
+.letter-envelope {
+    position: relative;
+    width: 100%;
+    padding: 15px 0 25px;
+    isolation: isolate;
+}
+
+/* Burgundy envelope behind the paper */
+
+.envelope-back {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(145deg, #79263f, #3d1023);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    z-index: 0;
+}
+
+/* Cream letter paper */
+
+.letter-paper {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    margin: 0 auto;
+    padding: 45px 40px;
+
+    background:
+        radial-gradient(ellipse at top left, rgba(255,255,255,0.8), transparent 55%),
+        linear-gradient(145deg, #fffdf7 0%, #fff6e8 55%, #f0dfc6 100%);
+
+    color: var(--ink);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(216, 181, 116, 0.18);
+
+    animation: letterReveal 1.3s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+/* Fine gold border inside the paper */
+
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(188, 150, 91, 0.45);
+    pointer-events: none;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Letter date */
+
+.letter-date {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a47b43;
+    margin-bottom: 20px;
+}
+
+/* Small decorative star */
+
+.letter-decoration {
+    color: #bc965b;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* Letter heading */
+
+.letter-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 43px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #512537;
+    margin-bottom: 15px;
+}
+
+.letter-content h2 span {
+    display: block;
+    color: #963e56;
+    font-style: italic;
+}
+
+/* Gold divider */
+
+.letter-content .gold-line {
+    width: 85px;
+    height: 1px;
+    background: #bc965b;
+    margin: 22px auto 28px;
+}
+
+/* Main personalised message */
+
+.personal-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.85;
+    color: #512537 !important;
+    opacity: 1 !important;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+/* Closing words */
+
+.closing-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.7;
+    color: #85445a;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Sender closing */
+
+.message-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: #8c3c4c;
+    text-align: right;
+    margin-top: 35px;
+    line-height: 1.5;
+}
+
+.sender-name {
+    display: block;
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 600;
+    font-style: italic;
+    color: #8c3c4c;
+}
+
+/* Letter bottom decoration */
+
+.letter-bottom-decoration {
+    margin-top: 30px;
+    color: #bc965b;
+    font-size: 17px;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+/* Envelope front fold, behind the letter */
+
+.envelope-flap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    background: linear-gradient(145deg, #8c304a, #54152d);
+    clip-path: polygon(0 0, 50% 75%, 100% 0, 100% 100%, 0 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Letter reveal */
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px) rotateX(5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+
+/* ==================================
+   11. FINAL WISH AND SHARE
+================================== */
+
+.final-wish {
+    color: var(--cream);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.small-note {
+    color: #d9c2b7;
+    font-size: 11px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+
+/* ==================================
+   12. FOOTER
+================================== */
+
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    margin: 0 8px;
+}
+
+footer p {
+    margin-top: 10px;
+    opacity: 0.6;
+}
+
+
+/* ==================================
+   13. MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 600px) {
+
+    .main-container {
+        padding: 100px 18px 30px;
+    }
+
+    .music-btn {
+        top: 20px;
+        right: 15px;
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+
+    .intro-text {
+        font-size: 13px;
+    }
+
+    .recipient-greeting {
+        font-size: 25px;
+    }
+
+    .from-message {
+        font-size: 18px;
+    }
+
+    .from-message span {
+        font-size: 23px;
+    }
+
+    .gift-sender {
+        font-size: 17px;
+    }
+
+    .gift-wrapper {
+        transform: scale(0.9);
+        margin: 0 auto 25px;
+    }
+
+    .letter-container {
+        margin: 5px auto 25px;
+    }
+
+    .letter-envelope {
+        padding: 10px 0 20px;
+    }
+
+    .letter-paper {
+        width: 96%;
+        padding: 35px 24px;
+    }
+
+    .letter-paper::before {
+        inset: 8px;
+    }
+
+    .letter-date {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .letter-content h2 {
+        font-size: 32px;
+    }
+
+    .personal-message {
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+    .closing-message {
+        font-size: 18px;
+    }
+
+    .message-footer {
+        font-size: 19px;
+    }
+
+    .sender-name {
+        font-size: 27px;
+    }
+
+    .gold-btn {
+        padding: 14px 24px;
+        font-size: 12px;
+    }
+
+    footer {
+        margin-top: 45px;
+    }
+}
+
+
+/* ==================================
+   14. ACCESSIBILITY
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* REMOVE THE PURPLE ENVELOPE BACKGROUND */
+.envelope-back,
+.envelope-flap {
+    display: none !important;
+}
+
+.letter-envelope {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* CENTRE THE ENTIRE LETTER */
+.letter-paper {
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* CENTRE ALL LETTER CONTENT */
+.letter-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CENTRE THE DATE AND HEADING */
+.letter-date,
+.letter-content h2 {
+    text-align: center;
+    width: 100%;
+}
+
+/* CENTRE THE PERSONAL MESSAGE */
+.personal-message {
+    text-align: center !important;
+    width: 100%;
+    white-space: pre-line;
+}
+
+/* CENTRE THE CLOSING AND SIGNATURE */
+.closing-message,
+.message-footer,
+.sender-name {
+    text-align: center !important;
+    width: 100%;
+}
+
+/* CENTRE THE DECORATIONS */
+.letter-decoration,
+.letter-bottom-decoration {
+    text-align: center;
+    width: 100%;
+}

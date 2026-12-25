@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Christmas Surprise For You</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Falling snow -->
+    <div id="snow-container"></div>
+
+    <!-- Background decorations -->
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main class="main-container">
+
+        <!-- Music button -->
+        <button id="music-btn" class="music-btn" type="button">
+            ♫ Play Christmas Music
+        </button>
+
+        <audio id="christmas-audio" loop>
+            <source src="assets/christmas-music.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- WELCOME SCREEN -->
+        <section id="welcome-screen" class="screen active">
+
+            <p class="eyebrow">A SEASON OF LOVE & MAGIC</p>
+
+            <h1>
+                A Little Christmas
+                <span>Surprise For You</span>
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <p class="intro-text">
+                This Christmas, I wanted to share
+                a little something special with you.
+            </p>
+
+            <div class="recipient-greeting">
+                Merry Christmas!
+            </div>
+
+            <p class="from-message">
+                A little Christmas love, personally prepared for you by
+                <span>Moeketsi</span>
+            </p>
+
+            <p class="instruction">
+                Your little surprise is waiting below...
+            </p>
+
+            <button id="continue-btn" class="gold-btn" type="button">
+                Discover Your Gift
+                <span>✦</span>
+            </button>
+
+        </section>
+
+
+        <!-- GIFT SCREEN -->
+        <section id="gift-screen" class="screen">
+
+            <p class="eyebrow">A GIFT FROM THE HEART</p>
+
+            <h2>
+                A Little Gift Just for You
+            </h2>
+
+            <p class="gift-instruction">
+                Take a moment, make a wish and open your gift.
+            </p>
+
+            <p class="gift-sender">
+                Lovingly prepared by Moeketsi
+            </p>
+
+            <div class="gift-wrapper" id="gift-wrapper">
+
+                <div class="gift-box">
+
+                    <div class="gift-lid" id="gift-lid">
+                        <div class="ribbon ribbon-top"></div>
+                        <div class="bow">🎀</div>
+                    </div>
+
+                    <div class="gift-body">
+                        <div class="ribbon ribbon-body"></div>
+                    </div>
+
+                </div>
+
+                <div class="gift-shadow"></div>
+
+            </div>
+
+            <button id="open-gift-btn" class="gold-btn" type="button">
+                Open My Present ✨
+            </button>
+
+            <p class="small-note">
+                A little love, wrapped just for you.
+            </p>
+
+        </section>
+
+
+        <!-- CHRISTMAS LETTER SCREEN -->
+        <section id="message-screen" class="screen">
+
+            <p class="eyebrow">A LITTLE CHRISTMAS LETTER</p>
+
+            <div class="letter-container">
+
+                <div class="letter-envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter-paper">
+
+                        <div class="letter-content">
+
+                            <p class="letter-date">
+                                CHRISTMAS 2026
+                            </p>
+
+                            <div class="letter-decoration">
+                                ✦
+                            </div>
+
+                            <h2>
+                                Merry Christmas!
+                            </h2>
+
+                            <div class="gold-line"></div>
+
+                            <p id="personal-message" class="personal-message">
+                                As we celebrate this special season, I just want to thank you for being part of my life. Your presence, kindness and the memories we share mean more to me than words can express. I am truly grateful to have you in my journey.
+
+                                May God bless you and your loved ones with peace, good health, happiness and endless opportunities. May your prayers be answered, your dreams come closer, and your heart always find reasons to smile.
+
+                                Thank you for being you and for being part of my story.
+                            </p>
+
+                            <p class="closing-message">
+                                May your heart always find reasons to smile.
+                            </p>
+
+                            <div class="message-footer">
+                                With love, always
+                                <span class="sender-name">Moeketsi</span>
+                            </div>
+
+                            <div class="letter-bottom-decoration">
+                                ✧ &nbsp; ✦ &nbsp; ✧
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="envelope-flap"></div>
+
+                </div>
+
+            </div>
+
+            <p class="final-wish">
+                Wishing you a beautiful Christmas
+                and a wonderful New Year.
+            </p>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <span>✦</span>
+            Made with love this Christmas
+            <span>✦</span>
+            <p>Christmas 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
