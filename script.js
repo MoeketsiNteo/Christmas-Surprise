@@ -1,25 +1,13 @@
+
 /* ==================================
    1. CHRISTMAS MESSAGE
 ================================== */
 
-const christmasMessage = `Nxumalo!
-Ndwandwe!
-Mkhatjwa!
-Wena waseGudu, waseGudunkomo!
-Zwide kaLanga!
-Nkabanhle!
-Inkaba yenkosi!
-Mnguni!
-Dabuka nyawo zikaZulu!
-Nxumalo!
+const christmasMessage = `As we celebrate this special season, I just want to thank you for being part of my life. Your presence, kindness and the memories we share mean more to me than words can express. I am truly grateful to have you in my journey.
 
-To the wonderful Nxumalo Family,
+May God bless you and your loved ones with peace, good health, happiness and endless opportunities. May your prayers be answered, your dreams come closer, and your heart always find reasons to smile.
 
-May this Christmas fill your homes with love, laughter, peace and togetherness. May God bless each of you with good health, protection and endless opportunities.
-
-Thank you for being a special family. May the coming year bring answered prayers, beautiful memories and countless blessings.
-
-Wishing you all a blessed Christmas and a prosperous New Year!`;
+Thank you for being you and for being part of my story.`;
 
 document.getElementById("personal-message").textContent =
     christmasMessage;
